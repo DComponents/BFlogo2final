@@ -161,6 +161,22 @@
     if (yr) yr.textContent = new Date().getFullYear();
   }
 
+  function initWorkScroll() {
+    var track = document.getElementById('bf-work-track');
+    if (!track) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Clone the strip once at runtime so the loop is seamless without
+    // hand-duplicated markup in the page source.
+    var clones = Array.prototype.map.call(track.children, function (fig) {
+      var clone = fig.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      var img = clone.querySelector('img');
+      if (img) img.removeAttribute('alt');
+      return clone;
+    });
+    clones.forEach(function (clone) { track.appendChild(clone); });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeroVideo();
     initLoader();
@@ -172,5 +188,6 @@
     initDock();
     initCascade();
     initYear();
+    initWorkScroll();
   });
 })();
